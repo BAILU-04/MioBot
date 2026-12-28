@@ -1,22 +1,21 @@
-<div align="center">
+<h1 align="center">
+  <img src="public/app-icon.png" width="52" align="absmiddle" alt=""> MioBot
+</h1>
 
-<img src="public/app-icon.png" width="104" alt="MioBot 图标" />
+<p align="center">可自行部署的个人 AI 助手。用对话设提醒，在电脑和手机上管理记忆与任务。</p>
 
-# MioBot
+<p align="center">
+  <a href="https://bailu-04.github.io/#case-miobot"><img src="docs/readme/tryCase.svg" alt="试设一条提醒，打开作品集交互演示" width="134"></a>&nbsp;
+  <a href="docs/MOBILE.md"><img src="docs/readme/openProject.svg" alt="手机连接" width="110"></a>
+</p>
 
-**柴佳丽 · 产品负责人**
-
-可自行部署的个人 AI 助手，能记住偏好、联网查资料，也能在对话里安排提醒。
-
-`0.7.0 · 内置 QQ 组件预览` · `macOS Apple Silicon` · `AGPL-3.0`
-
-[**体验对话提醒 ↗**](https://bailu-04.github.io/#case-miobot) · [功能介绍](#能用它做什么) · [测试记录](docs/DEVELOPMENT.md) · [快速开始](#快速开始)
-
-</div>
+<p align="center"><a href="#界面预览">界面预览</a> · <a href="#能用它做什么">功能介绍</a> · <a href="docs/DEVELOPMENT.md">测试记录</a> · <a href="#快速开始">快速开始</a></p>
 
 ## 提醒真的设好了吗？
 
-<a href="https://bailu-04.github.io/#case-miobot"><img align="right" width="34%" src="https://raw.githubusercontent.com/BAILU-04/BAILU-04/73940691b158fc00f038c68c26d7ba2793f04388/assets/demos/miobot.gif" alt="提醒交互演示。补齐时间，核对任务，暂停后恢复并模拟到点。"></a>
+<a href="https://bailu-04.github.io/#case-miobot"><img align="right" width="36%" src="https://raw.githubusercontent.com/BAILU-04/BAILU-04/73940691b158fc00f038c68c26d7ba2793f04388/assets/demos/miobot.gif" alt="提醒交互演示。补齐时间，核对任务，暂停后恢复并模拟到点。"></a>
+
+<sub><strong>柴佳丽</strong>　/　产品负责人</sub>
 
 **用户为什么会错过提醒**　用户说“明天提醒我交材料”，如果助手直接答应，用户就会关掉聊天框。此时既没有具体时间，也未必有一条可执行的任务。
 
@@ -38,33 +37,50 @@
 | 两分钟后提醒我交材料 | 算出具体时间，创建一次性提醒 | 在「安排」中能查到对应时间和事项，重复请求只建一次 |
 | 每天九点提醒我交材料 | 告知当前不支持周期任务 | 不擅自创建一条只能响一次的提醒 |
 
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/readme/reminderFlowMobile.svg">
+    <img src="docs/readme/reminderFlow.svg" width="100%" alt="时间核对、任务创建和到点触发，三个阶段分别检查用户输入、安排和收件箱。">
+  </picture>
+</p>
+
 **为什么把“已创建”和“已送达”分开？** 任务记录能回答“有没有建好”，收件箱能回答“到点有没有触发”，设备通知还受权限和平台影响。我会分别统计每一步的成功率，并把用户主动暂停或取消的任务排除在到点触发统计之外。
 
 **验证结果**　[开发记录](docs/DEVELOPMENT.md)显示，项目在一轮离线自动化测试中通过了 **229 项检查**，其中包括时间确认、取消、重启和重复请求。手机网页支持连接同一后台，真实 iPhone 扫码仍待验收，手机系统推送尚未接通。
 
-**动手验证**　在交互演示里补齐时间，再暂停提醒。此时任务仍应保留，“模拟到点”应停用。恢复后再模拟到点，核对提醒内容。演示使用本地规则，不会发送系统通知。
+> **动手验证**　在交互演示里补齐时间，再暂停提醒。此时任务仍应保留，“模拟到点”应停用。恢复后再模拟到点，核对提醒内容。演示使用本地规则，不会发送系统通知。
 
 ## 界面预览
 
 我也让用户能核对助手记住了什么。用户让助手“记住我喜欢简短回答”之后，可以在「记忆」中查看、更正或删除。偏好默认按助手隔离，是否共享由用户决定。
 
-![MioBot 聊天与助手界面](docs/images/overview.png)
-
-![MioBot 模型与运行配置界面](docs/images/settings.png)
+<table>
+  <tr>
+    <td width="50%" valign="top"><strong>聊天与助手</strong><br><br><a href="docs/images/overview.png"><img src="docs/images/overview.png" width="100%" alt="聊天与助手"></a></td>
+    <td width="50%" valign="top"><strong>模型与运行配置</strong><br><br><a href="docs/images/settings.png"><img src="docs/images/settings.png" width="100%" alt="模型与运行配置"></a></td>
+  </tr>
+</table>
 
 以上为实际 Web 前端的隔离演示截图，与桌面共用页面。所有提醒、偏好和模型连接均为离线模拟数据；“测试通过”来自测试服务，不代表真实模型或消息平台已经验收。联网仍需配置自己的搜索服务。
 
 ## 手机界面预览
 
-<p align="center">
-<img src="docs/images/mobile-chat.png" width="220" alt="MioBot 手机聊天页面" />
-<img src="docs/images/mobile-tasks.png" width="220" alt="MioBot 手机安排页面" />
-<img src="docs/images/mobile-memory.png" width="220" alt="MioBot 手机记忆页面" />
-</p>
+<table>
+  <tr>
+    <td width="33%" valign="top"><strong>聊天</strong><br><br><a href="docs/images/mobile-chat.png"><img src="docs/images/mobile-chat.png" width="100%" alt="聊天"></a></td>
+    <td width="33%" valign="top"><strong>安排</strong><br><br><a href="docs/images/mobile-tasks.png"><img src="docs/images/mobile-tasks.png" width="100%" alt="安排"></a></td>
+    <td width="33%" valign="top"><strong>记忆</strong><br><br><a href="docs/images/mobile-memory.png"><img src="docs/images/mobile-memory.png" width="100%" alt="记忆"></a></td>
+  </tr>
+</table>
 
 以上为隔离环境中的实际手机布局，使用离线模型和示例资料，不含个人账号或聊天。截图不代表真实 iPhone 扫码、付费模型或手机系统推送已经验收。
 
 ## 能用它做什么
+
+助手可以记住偏好、核对提醒时间和查找资料。你可以随时修改记忆、停用主动联系，或撤销设备授权。
+
+<details>
+<summary><strong>跨端使用、助手性格与可管理的记忆</strong></summary>
 
 ### 在手机上继续使用同一个助手
 
@@ -92,6 +108,11 @@
 
 基础资料默认按助手隔离，可以查看、编辑、删除或明确共享。每轮只选取有限资料加入上下文，避免把整份记忆库重复发给模型。另内置可选增强记忆，配置向量与摘要服务后，通过工具写入和召回长期记忆。
 
+</details>
+
+<details>
+<summary><strong>提醒、网页查询与主动联系</strong></summary>
+
 ### 在聊天里安排一次性提醒
 
 > 两分钟后提醒我休息一下。
@@ -117,6 +138,11 @@
 - 上一次问候没有得到回应时，不继续反复催促。
 - 本地模式需要应用与模型后台持续可用；云端模式需要完整的云端服务持续运行。
 
+</details>
+
+<details>
+<summary><strong>模型、渠道、游戏资料与扩展能力</strong></summary>
+
 ### 按需要增加能力
 
 - **多模型连接**：OpenAI 兼容、Gemini、Anthropic 等服务商适配，另有 DeepSeek、千问等连接预设。可读取模型列表、保存连接并做真实短请求测试。
@@ -126,9 +152,14 @@
 
 基础记忆、联网与提醒在日常界面默认内置；语音、图库、文件阅读和增强记忆按需配置。详细行为见[功能与边界](docs/FEATURES.md)。
 
+</details>
+
 ## 当前版本状态
 
 “已验证”说明存在相应测试，不代表所有模型、系统和账号都已验收。
+
+<details>
+<summary><strong>按功能查看已验证范围与限制</strong></summary>
 
 | 能力 | 当前状态 |
 | --- | --- |
@@ -151,7 +182,11 @@
 | B站 / 抖音专用连接、插件市场安装 | 尚未接通或验收 |
 | Hermes 集成、多 Agent 协作、通用终端操作 | 未集成，不属于当前版本能力 |
 
+</details>
+
 ## 快速开始
+
+`0.7.0 · 内置 QQ 组件预览` · `macOS Apple Silicon` · `AGPL-3.0`
 
 [连接手机](docs/MOBILE.md) · [云端部署](README-cloud.md) · [同款组件](docs/CLOUD-PLUGIN-PARITY.md) · [开发说明](docs/DEVELOPMENT.md) · [开源组件](THIRD_PARTY.md)
 
@@ -192,6 +227,9 @@ npm start
 
 更多环境、打包和测试说明见[开发文档](docs/DEVELOPMENT.md)。
 
+<details>
+<summary><strong>配对手机与撤销授权</strong></summary>
+
 ### 用手机连接
 
 1. 在电脑打开「设置 → 运行位置 → 连接手机」。
@@ -200,6 +238,11 @@ npm start
 4. 核对后台名称与设备名称，点击确认连接。手机随后使用独立设备会话，电脑可以撤销授权。
 
 云端模式下，手机直接连接云端地址。若电脑仅通过 `localhost` 的 SSH 转发访问服务器，这个地址不能交给手机；需要先准备手机可访问的云端 HTTPS 地址。详见[手机连接与验收](docs/MOBILE.md)。
+
+</details>
+
+<details>
+<summary><strong>打包与部署云端服务</strong></summary>
 
 ### 把后台放到云端
 
@@ -214,6 +257,8 @@ node scripts/package-cloud.mjs
 当前云端代码已做本机双服务配对、断线恢复和独立调度测试，Linux 镜像尚未完成真实构建部署。切换云端会显示该云端实例的数据，本机资料保留，**不会自动上传或合并**。连接一个外部 AstrBot 地址也不等于部署完整 MioBot 云端服务。
 
 本地后台退出或电脑休眠时，提醒无法持续执行；云端模式则依赖云端服务保持可用。手机系统推送尚未接通，重新打开网页可查看收件箱；QQ 等外部送达仍需要接收渠道通过验证。
+
+</details>
 
 ## 数据与费用
 
@@ -230,6 +275,9 @@ MioBot 使用 **Electron + React + Vite** 构建桌面与网页界面，以 **No
 
 项目新增和整合的部分包括统一配置界面、手机 Web 页面与设备授权、独立助手管理、基础记忆、提醒确认与投递管理、云端配对、界面与流式回复处理、受控工具桥接，以及插件的托管适配。增强记忆、表达插件和部分主动关心上下文复用第三方项目，详细修改与归属记录在 [THIRD_PARTY.md](THIRD_PARTY.md) 和各集成目录。
 
+<details>
+<summary><strong>技术架构与服务连接</strong></summary>
+
 ```text
 MioBot 桌面 / 浏览器 / 手机 Web 界面
           │
@@ -243,6 +291,11 @@ AstrBot 托管运行时
 连接恢复实际复用 T3 Code 的小型 `retryDelayMs` 函数及相关常量，按 MIT 保留原始片段、许可与修改说明，见 [T3 Code 集成记录](integrations/t3code/NOTICE.md)。MioBot 将其适配为现有 HTTP/SSE 的重试策略，没有接入完整 T3 SDK、T3 Connect、官方移动 App 或其云服务。
 
 多个人格目前是独立助手配置，不表示多个 Agent 分工协作；基础记忆使用有限的关键词选择，不声称向量 RAG。原生工具循环由运行时执行，MioBot 负责当前产品实际开放的范围。
+
+</details>
+
+<details>
+<summary><strong>版本计划与后续方向</strong></summary>
 
 ## 路线图
 
@@ -260,6 +313,8 @@ AstrBot 托管运行时
 
 路线图代表计划，不构成现有功能承诺。当前优先把个人助手的记忆、提醒与多端连续体验做稳定。
 
+</details>
+
 ## 参与开发
 
 项目由 [柴佳丽（BAILU）](https://github.com/BAILU-04) 维护。
@@ -273,3 +328,7 @@ AstrBot 托管运行时
 MioBot 遵循 [AGPL-3.0](LICENSE)。AstrBot、LivingMemory、Humanizer、Proactive Chat、T3 Code 重试片段、回复清理插件及 Minecraft 资料等组件保留各自的作者、原始许可证和修改记录；完整清单见 [THIRD_PARTY.md](THIRD_PARTY.md)。
 
 感谢这些开源项目提供的运行时、工具和资料。MioBot 的产品界面与整合代码、上游组件和外部模型服务各有明确分工，底层组件不会因产品名称和界面封装而改变归属。
+
+---
+
+<p align="center"><a href="https://bailu-04.github.io/#works">柴佳丽的作品集</a> · <a href="https://bailu-04.github.io/#notes">设计笔记</a> · <a href="https://github.com/BAILU-04/AIPM-Workbench#readme">下一个项目 · AIPM Workbench →</a></p>
