@@ -125,3 +125,27 @@ test('receipts use real outcomes and ordinary talk never becomes automatic memor
   const success=remember('记住我喜欢红茶').result,prompt=memoryReceiptPrompt(success);
   assert.match(prompt,/真实结果/);assert.match(prompt,/已经保存/);assert.match(prompt,/只是用户背景资料/);assert.match(prompt,/自然地用一句话确认/);assert.ok(!prompt.includes(success.memory.id));assert.equal(memoryReceiptPrompt(null),'');
 });
+
+test('changing a preferred name changes recall across chats without deleting earlier evidence', t => {
+  const {root,store,remember}=fixture(t);
+  const first=remember('以后叫我阿晴').result.memory;
+  const next=store.createChat('daily');
+  remember('今后请叫我小满',{at:NOW+2000,c:next});
+  remember('记住我在写一篇关于阿晴的小说',{at:NOW+3000,c:next});
+  const restored=new Store(root);
+  const rows=selectMemoryContext(restored,'daily','我的昵称还是阿晴吗？');
+  assert.deepEqual(rows.map(x=>x.content).sort(),['今后请叫我小满','我在写一篇关于阿晴的小说'].sort());
+  assert.ok(restored.state.memories.some(x=>x.id===first.id));
+  assert.equal(selectMemoryContext(restored,'game','称呼').length,0);
+});
+
+test('local preference wins over a newer shared fallback, disabled names are ignored', t => {
+  const {store,remember}=fixture(t);
+  remember('以后叫我小满');
+  const other=store.createChat('game');
+  const shared=remember('以后叫我小舟',{at:NOW+2000,c:other}).result.memory;
+  shared.shared=true;
+  remember('记住我的昵称是小雪',{at:NOW+3000}).result.memory.disabled=true;
+  assert.deepEqual(selectMemoryContext(store,'daily','小舟').map(x=>x.content),['以后叫我小满']);
+  assert.deepEqual(selectMemoryContext(store,'game','称呼').map(x=>x.content),['以后叫我小舟']);
+});

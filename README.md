@@ -13,7 +13,7 @@
 
 ## 提醒真的设好了吗？
 
-<a href="https://bailu-04.github.io/#case-miobot"><img align="right" width="36%" src="https://raw.githubusercontent.com/BAILU-04/BAILU-04/73940691b158fc00f038c68c26d7ba2793f04388/assets/demos/miobot.gif" alt="提醒交互演示。补齐时间，核对任务，暂停后恢复并模拟到点。"></a>
+<a href="https://bailu-04.github.io/#case-miobot"><img align="right" width="36%" src="https://raw.githubusercontent.com/BAILU-04/BAILU-04/7bd3be6be1cdc8a5382a46e6f3f190a724fa9f3b/assets/demos/miobot.gif" alt="更正称呼，开启新对话。补齐提醒时间，核对任务，暂停后恢复并模拟到点。"></a>
 
 <sub><strong>柴佳丽</strong>　/　产品负责人</sub>
 
@@ -22,6 +22,8 @@
 **我的取舍**　我负责需求排序、交互评审和试用反馈。我先做一次性提醒，暂缓周期自动化。让模型理解意图，程序核对时间，<strong>任务写入成功后才能确认已设置</strong>。
 
 **交付结果**　用户可以在「安排」里查看、改期或取消。电脑和手机连接同一后台时，共用一条任务。断线重连只读取已有结果，避免再次创建。
+
+**称呼更正**　用户改口说“以后叫我小满”，同一助手在下次对话优先用新称呼，旧记录仍可管理。可以在「记忆」里保存称呼，再开新对话核对。
 
 **[试设一条提醒 →](https://bailu-04.github.io/#case-miobot)**
 

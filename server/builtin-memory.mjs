@@ -1,3 +1,4 @@
+import {activePreferences} from '../shared/preferred-name.mjs';
 import {randomUUID} from 'node:crypto';
 
 const SOURCE='对话记忆',LIMIT=200,CONTENT_LIMIT=1000,CONTEXT_COUNT=12,CONTEXT_SIZE=2400;
@@ -81,11 +82,12 @@ function keywords(query){
 export function selectMemoryContext(store,assistantId,query=''){
   if(!store.state.assistants?.some(assistant=>assistant.id===assistantId))return [];
   const words=keywords(query),addressWanted=/称呼|叫什么|名字|昵称/.test(String(query)),memories=Array.isArray(store.state.memories)?store.state.memories:[];
-  const ranked=memories.flatMap((memory,index)=>{
+  const visible=memories.flatMap((memory,index)=>{
     if(!object(memory)||memory.disabled||memory.assistantId!==assistantId&&memory.shared!==true||typeof memory.content!=='string'||!memory.content.trim()||SENSITIVE.test(memory.content)||INSTRUCTION.test(memory.content))return [];
     const lower=memory.content.toLowerCase(),address=ADDRESS.test(memory.content),score=words.filter(word=>lower.includes(word)).length+(addressWanted&&address?1000:0);
     return [{memory,index,score,address,at:Date.parse(memory.updatedAt)||0}];
-  }).sort((a,b)=>b.score-a.score||Number(b.address)-Number(a.address)||b.at-a.at||a.index-b.index);
+  });
+  const ranked=activePreferences(visible,assistantId).sort((a,b)=>b.score-a.score||Number(b.address)-Number(a.address)||b.at-a.at||a.index-b.index);
   const selected=[],seen=new Set();let size=0;
   for(const {memory} of ranked){
     if(selected.length>=CONTEXT_COUNT)break;
