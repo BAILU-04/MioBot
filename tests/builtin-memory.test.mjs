@@ -149,3 +149,22 @@ test('local preference wins over a newer shared fallback, disabled names are ign
   assert.deepEqual(selectMemoryContext(store,'daily','小舟').map(x=>x.content),['以后叫我小满']);
   assert.deepEqual(selectMemoryContext(store,'game','称呼').map(x=>x.content),['以后叫我小舟']);
 });
+
+test('a multiword preferred name can replace and return to a previous choice without deleting unrelated facts',t=>{
+  const {store,remember}=fixture(t);
+  const first=remember('以后叫我小满').result.memory;
+  remember('记住昵称改成 Alex Chen',{at:NOW+1000});
+  remember('记住我在看一本关于小满的书',{at:NOW+2000});
+  const latest=()=>selectMemoryContext(store,'daily','我现在的昵称是什么？').map(x=>x.content);
+  assert.deepEqual(latest(),['昵称改成 Alex Chen','我在看一本关于小满的书']);
+  const original=remember('以后叫我小满',{at:NOW+3000}).result;
+  assert.equal(original.memory.id,first.id);
+  assert.deepEqual(latest(),['以后叫我小满','我在看一本关于小满的书']);
+});
+
+test('a new name takes effect even when two preference records have the same timestamp', t=>{
+  const {store,remember}=fixture(t);
+  remember('以后叫我小安');
+  remember('以后叫我小鹿');
+  assert.deepEqual(selectMemoryContext(store,'daily','称呼').map(x=>x.content),['以后叫我小鹿']);
+});
