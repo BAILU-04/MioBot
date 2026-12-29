@@ -9,7 +9,7 @@
   <a href="docs/MOBILE.md"><img src="docs/readme/openProject.svg" alt="手机连接" width="110"></a>
 </p>
 
-<p align="center"><a href="#界面预览">界面预览</a> · <a href="#能用它做什么">功能介绍</a> · <a href="docs/DEVELOPMENT.md">测试记录</a> · <a href="#快速开始">快速开始</a></p>
+<p align="center"><strong><a href="https://github.com/BAILU-04/MioBot/releases/download/v0.7.1/MioBot-0.7.1-macOS-arm64.dmg" title="MioBot 0.7.1 · Apple 芯片 · macOS 13+ · 未公证">下载 Mac 版 ↓</a></strong> · <a href="#界面预览">界面预览</a> · <a href="#能用它做什么">功能介绍</a> · <a href="docs/DEVELOPMENT.md">测试记录</a> · <a href="#快速开始">快速开始</a></p>
 
 ## 提醒真的设好了吗？
 
@@ -188,13 +188,17 @@
 
 ## 快速开始
 
-`0.7.0 · 内置 QQ 组件预览` · `macOS Apple Silicon` · `AGPL-3.0`
+**[下载 Mac 版 0.7.1（DMG）](https://github.com/BAILU-04/MioBot/releases/download/v0.7.1/MioBot-0.7.1-macOS-arm64.dmg)**　Apple 芯片 · macOS 13+ · [安装说明和 SHA-256 校验](https://github.com/BAILU-04/MioBot/releases/tag/v0.7.1)
+
+打开镜像，将 MioBot 拖入「应用程序」。这是本地签名、未经 Apple 公证的预览版。内置 Python 和 AstrBot，首次使用请自行配置模型。请先退出旧版，个人资料沿用原来的 Personal Agent 目录。
+
+`0.7.1 · 提醒与日历导出` · `macOS Apple Silicon` · `AGPL-3.0`
 
 [连接手机](docs/MOBILE.md) · [云端部署](README-cloud.md) · [同款组件](docs/CLOUD-PLUGIN-PARITY.md) · [开发说明](docs/DEVELOPMENT.md) · [开源组件](THIRD_PARTY.md)
 
 本地和云端可选，电脑与手机连接同一后台。macOS arm64 已做本机测试，Linux 公网部署仍需验收。0.6.0 加入了手机 Web 界面、设备配对和连接恢复。
 
-本仓库公开的是源码预览版。使用模型、搜索和语音服务需要自己的账号或 API，仓库不含服务额度、个人聊天记录和现用账号配置。当前未提供经过正式签名的二进制发行版。
+本仓库提供源码及 Mac 预览版。使用模型、搜索和语音服务需要自己的账号或 API，仓库不含服务额度、个人聊天记录和现用账号配置。当前未提供经过正式签名的二进制发行版。
 
 ### 从源码运行
 
