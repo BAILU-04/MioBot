@@ -44,3 +44,7 @@ No SnowLuma, QQ client, personal account state, API key, or preexisting conversa
 - T3 Code — https://github.com/pingdotgg/t3code — Copyright (c) 2026 T3 Tools Inc., MIT. MioBot adapts the equal-jitter retry function and its base/max delay constants from `packages/client-runtime/src/connection/supervisor.ts` at commit `8b44f42b14c8e273156474a924ccf29680dd7857`. The exact retained excerpt, source blob identity, checksum, license and changes are in `integrations/t3code/`. The surrounding HTTP synchronization, paired-device permissions, mobile UI and read-only reconnection controller are MioBot integration code. This does not install the T3 coding providers, its full client runtime, T3 Connect account service or push infrastructure.
 - QRCode 1.5.4 — https://github.com/soldair/node-qrcode — MIT, used to generate one-time device-pairing QR images locally. Original license retained in `public/licenses/QRCode-MIT.txt`.
 - dijkstrajs — https://github.com/tcort/dijkstrajs — MIT, a QRCode browser dependency. Original license retained in `public/licenses/DijkstraJS-MIT.txt`. Additional Node dependencies are versioned in package-lock.json and retain their own licenses in the installed distributions.
+
+## Calendar interoperability tests
+
+[ical.js](https://github.com/kewisch/ical.js) 2.2.1 (MPL-2.0) is a development-only dependency used to parse exported calendar events in tests.

@@ -13,7 +13,7 @@
 
 ## 提醒真的设好了吗？
 
-<a href="https://bailu-04.github.io/#case-miobot"><img align="right" width="36%" src="https://raw.githubusercontent.com/BAILU-04/BAILU-04/7bd3be6be1cdc8a5382a46e6f3f190a724fa9f3b/assets/demos/miobot.gif" alt="更正称呼，开启新对话。补齐提醒时间，核对任务，暂停后恢复并模拟到点。"></a>
+<a href="https://bailu-04.github.io/#case-miobot"><img align="right" width="36%" src="https://raw.githubusercontent.com/BAILU-04/BAILU-04/dba172decfb794a51b8f35b17a747550238a8a55/assets/demos/miobot.gif" alt="MioBot · 更正称呼、补充提醒时间，暂停再恢复，导出日历并模拟到点。"></a>
 
 <sub><strong>柴佳丽</strong>　/　产品负责人</sub>
 
@@ -21,7 +21,7 @@
 
 **我的取舍**　我负责需求排序、交互评审和试用反馈。我先做一次性提醒，暂缓周期自动化。让模型理解意图，程序核对时间，<strong>任务写入成功后才能确认已设置</strong>。
 
-**交付结果**　用户可以在「安排」里查看、改期或取消。电脑和手机连接同一后台时，共用一条任务。断线重连只读取已有结果，避免再次创建。
+**交付结果**　电脑和手机连接同一后台时共用一条任务。用户补齐时间后可以改期、暂停，或把待提醒的任务导出为 .ics 文件。导入日历要由用户确认，后续改期和取消需要在日历里另行处理。
 
 **称呼更正**　先让助手叫你“小满”，再改成“Alex Chen”。下次对话优先用新称呼，其他助手和旧资料保持原样。打开「记忆」就能试。
 
